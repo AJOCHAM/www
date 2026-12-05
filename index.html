@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>designstube</title>
+<meta name="description" content="designstube – Gestaltung, Code & gute Ideen.">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c0b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23ff7a45'%3Eds%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0d0c0b;
+    --cream:#f3ead8;
+    --muted:rgba(243,234,216,.5);
+    --ember:#ff7a45;
+    --mx:50%; --my:45%;
+    --glow:255,122,69;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--ink);color:var(--cream);overflow:hidden}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    cursor:crosshair;
+  }
+
+  /* Hintergrund: warmer Glutschein, der der Maus folgt */
+  .glow{
+    position:fixed;inset:-20%;
+    background:
+      radial-gradient(38vmax 38vmax at var(--mx) var(--my), rgba(var(--glow),.17), transparent 60%),
+      radial-gradient(60vmax 40vmax at 15% 110%, rgba(255,179,71,.08), transparent 60%),
+      radial-gradient(50vmax 50vmax at 100% 0%, rgba(120,90,255,.06), transparent 60%);
+    transition:background-position .6s;
+    pointer-events:none;
+  }
+  .grid{
+    position:fixed;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(243,234,216,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,234,216,.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  }
+  .grain{
+    position:fixed;inset:-50%;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}
+    60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}
+  }
+  .vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65) 100%)}
+
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+  /* Rahmen-Elemente */
+  .ui{position:fixed;inset:0;pointer-events:none;
+    padding:clamp(18px,3.2vw,40px);
+    padding-top:max(clamp(18px,3.2vw,40px), env(safe-area-inset-top));
+    padding-bottom:max(clamp(18px,3.2vw,40px), env(safe-area-inset-bottom));
+    display:grid;grid-template-rows:auto 1fr auto;
+    opacity:0;animation:fadeIn 1.6s ease 2.2s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .top,.bottom{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .bottom{align-items:flex-end}
+
+  .mono{
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(243,234,216,.25);
+    display:grid;place-items:center;
+    font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,serif;font-style:italic;font-size:21px;
+    color:var(--ember);
+  }
+  .label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  .label b{color:var(--cream);font-weight:500}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);
+    margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--ember);
+    animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+
+  .badge{width:104px;height:104px;animation:spin 22s linear infinite}
+  .badge text{font-size:10.4px;letter-spacing:.28em;fill:var(--muted);text-transform:uppercase}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .tag{font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,serif;font-style:italic;
+    font-size:clamp(17px,1.6vw,22px);line-height:1.35;max-width:30ch}
+  .tag em{color:var(--ember);transition:color .8s}
+  .mono,.dot,.badge circle{transition:color .8s, background .8s, fill .8s, box-shadow .8s}
+  .hint{position:fixed;left:50%;bottom:clamp(22px,4vh,44px);transform:translateX(-50%);
+    font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:rgba(243,234,216,.32);
+    white-space:nowrap;opacity:0;animation:fadeIn 1.4s ease 3.4s forwards;pointer-events:none}
+  .right{text-align:right}
+
+  @media (max-width:700px){
+    .badge{width:78px;height:78px}
+    .hint{display:none}
+    .tag{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grain,.badge,.dot{animation:none}
+    .ui,.hint{animation:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <canvas id="c" aria-label="designstube" role="img"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">designstube</h1>
+
+  <div class="ui">
+    <div class="top">
+      <div class="mono" aria-hidden="true">ds</div>
+      <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+        <text><textPath href="#circ">designstube · gestaltung · ideen ·</textPath></text>
+        <circle cx="50" cy="50" r="3" style="fill:var(--ember)"/>
+      </svg>
+    </div>
+    <div></div>
+    <div class="bottom">
+      <p class="tag">Gestaltung, Code <em>&amp;</em> gute Ideen.</p>
+      <div class="right label"><span class="dot"></span><b id="clock">--:--</b>&nbsp;&nbsp;© <span id="yr"></span></div>
+    </div>
+  </div>
+  <div class="hint" id="hint">Maus bewegen · Klicken für einen neuen Stil</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d', { willReadFrequently: true });
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  /* ---------- Farbwelten ---------- */
+  const PALETTES = {
+    ember:  { base: '#f3ead8', grad: ['#ff5a36','#ff6c3e','#ff8146','#ff964f','#ffab58','#ffbe66'], accent: '#ff7a45', glow: '255,122,69' },
+    mint:   { base: '#eef3ea', grad: ['#16bfa6','#2ccfa0','#50db97','#78e48c','#a3ec82','#cdf27a'], accent: '#3fd6a0', glow: '63,214,160' },
+    violet: { base: '#f1ecf7', grad: ['#7b5cff','#9a5cf5','#b95ce8','#d65fd6','#ee67c0','#ff74a8'], accent: '#b06bff', glow: '176,107,255' },
+    gold:   { base: '#f6efe0', grad: ['#c8902b','#d8a13a','#e6b34c','#f0c45f','#f7d474','#fde28c'], accent: '#e6b34c', glow: '230,179,76' },
+    ice:    { base: '#e9eef5', grad: ['#3a8dff','#4fa3ff','#66b8ff','#7fcbff','#9bdcff','#bdeaff'], accent: '#5aaeff', glow: '90,174,255' },
+    lime:   { base: '#f2f2ea', grad: ['#a8d600','#b9e01a','#c9ea33','#d7f14d','#e3f766','#eefb85'], accent: '#c8ec2a', glow: '200,236,42' },
+    red:    { base: '#f5ebe6', grad: ['#e0262c','#e83b33','#ef513b','#f46744','#f87c4d','#fb9258'], accent: '#ef4a3a', glow: '239,74,58' }
+  };
+
+  /* ---------- Stile: Schriften + Zusammensetzung ----------
+     comp: row = nebeneinander, col = gestapelt (align: center | stagger)
+     sa/sb = relative Größe der beiden Wortteile, grad = welches Wort den Farbverlauf bekommt */
+  const STYLES = [
+    { a: ['design', '900 {s}px "Helvetica Neue","Arial Black",Arial,sans-serif'],
+      b: ['stube',  'italic 400 {s}px Didot,"Bodoni 72","Bodoni MT",Georgia,serif'],
+      comp: 'row', sa: 1, sb: 1, gap: 2, pal: 'ember', grad: 'b' },
+
+    { a: ['Design', 'italic 400 {s}px "Snell Roundhand","Brush Script MT","Segoe Script","Lucida Handwriting",cursive'],
+      b: ['STUBE',  '900 {s}px Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif'],
+      comp: 'col', align: 'center', sa: 0.85, sb: 1.35, lead: -4, pal: 'mint', grad: 'b' },
+
+    { a: ['design', '700 {s}px "Courier New",Courier,monospace'],
+      b: ['/stube', '700 {s}px "Courier New",Courier,monospace'],
+      comp: 'row', sa: 1, sb: 1, gap: 0, pal: 'violet', grad: 'a' },
+
+    { a: ['DESIGN', '500 {s}px Futura,"Century Gothic","Trebuchet MS",sans-serif'],
+      b: ['stube',  'italic 800 {s}px Futura,"Century Gothic","Trebuchet MS",sans-serif'],
+      comp: 'col', align: 'stagger', sa: 0.55, sb: 1.35, lead: 4, pal: 'gold', grad: 'b' },
+
+    { a: ['design', 'italic 700 {s}px Georgia,"Times New Roman",serif'],
+      b: ['stube',  '200 {s}px "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif'],
+      comp: 'col', align: 'stagger', sa: 1, sb: 1.15, lead: 2, pal: 'ice', grad: 'a' },
+
+    { a: ['DESIGN', '400 {s}px Copperplate,"Copperplate Gothic Light","Bodoni 72",Didot,serif'],
+      b: ['stube',  'italic 400 {s}px "Bodoni 72",Didot,"Bodoni MT",Georgia,serif'],
+      comp: 'col', align: 'center', sa: 0.62, sb: 1.4, lead: 0, pal: 'red', grad: 'b' },
+
+    { a: ['design', '900 {s}px Rockwell,"Rockwell Extra Bold","American Typewriter","Courier New",serif'],
+      b: ['STUBE',  '900 {s}px "Arial Black","Helvetica Neue",Arial,sans-serif'],
+      comp: 'row', sa: 1, sb: 0.78, gap: 5, pal: 'lime', grad: 'b' },
+
+    { a: ['design', '300 {s}px "Helvetica Neue","Segoe UI",Arial,sans-serif'],
+      b: ['Stube',  'italic 700 {s}px "American Typewriter",Baskerville,"Palatino Linotype",Georgia,serif'],
+      comp: 'col', align: 'stagger', sa: 0.9, sb: 1.2, lead: -2, pal: 'violet', grad: 'b' }
+  ];
+
+  let styleIdx = 0;
+  let W, H, DPR, particles = [], buckets = [], COLORS = [];
+  const mouse = { x: -9999, y: -9999, active: false };
+  let start = performance.now();
+
+  const font = (tpl, s) => tpl.replace('{s}', s.toFixed(1));
+
+  function measure(text, f) {
+    octx.font = font(f, 100);
+    const m = octx.measureText(text);
+    const l = m.actualBoundingBoxLeft || 0;
+    const r = m.actualBoundingBoxRight || m.width;
+    return { w: l + r, l, asc: m.actualBoundingBoxAscent || 72, desc: m.actualBoundingBoxDescent || 18 };
+  }
+
+  /* Berechnet Größe und Position beider Wortteile */
+  function compose(st, narrow) {
+    let comp = st.comp;
+    if (narrow && comp === 'row') comp = 'col';
+    const A = measure(st.a[0], st.a[1]), B = measure(st.b[0], st.b[1]);
+    const sa = st.sa, sb = st.sb;
+    const aw = A.w * sa, bw = B.w * sb;
+    let ax, ay, bx, by, top, bottom, right;
+
+    if (comp === 'row') {
+      const gap = st.gap ?? 4;
+      ax = 0; bx = aw + gap; ay = by = 0;
+      top = -Math.max(A.asc * sa, B.asc * sb);
+      bottom = Math.max(A.desc * sa, B.desc * sb);
+      right = bx + bw;
+    } else {
+      const lead = st.lead ?? 6;
+      ay = 0; by = A.desc * sa + lead + B.asc * sb;
+      top = -A.asc * sa; bottom = by + B.desc * sb;
+      if (st.align === 'stagger' && !narrow) {
+        ax = 0; bx = Math.max(aw * 0.38, 0); right = Math.max(aw, bx + bw);
+      } else if (st.align === 'stagger') {
+        ax = 0; bx = Math.max(0, Math.max(aw, bw) - bw); right = Math.max(aw, bw);
+      } else {
+        const mw = Math.max(aw, bw);
+        ax = (mw - aw) / 2; bx = (mw - bw) / 2; right = mw;
+      }
+    }
+    const width = right, height = bottom - top;
+    const k = Math.min(W * (narrow ? 0.88 : 0.82) / width, H * (comp === 'row' ? 0.34 : 0.5) / height);
+    const ox = (W - width * k) / 2;
+    const oy = H * 0.47 - ((top + bottom) / 2) * k;
+    return [
+      { text: st.a[0], f: st.a[1], size: 100 * sa * k, x: ox + (ax + A.l * sa) * k, y: oy + ay * k, x0: ox + ax * k, w: aw * k },
+      { text: st.b[0], f: st.b[1], size: 100 * sb * k, x: ox + (bx + B.l * sb) * k, y: oy + by * k, x0: ox + bx * k, w: bw * k }
+    ];
+  }
+
+  function sample(gap, gradPart, gradIsGreen) {
+    const data = octx.getImageData(0, 0, W, H).data;
+    const out = [];
+    for (let y = 0; y < H; y += gap) {
+      for (let x = 0; x < W; x += gap) {
+        const i = (y * W + x) * 4;
+        if (data[i + 3] > 140) {
+          const isGreen = data[i + 1] > data[i];
+          let c = 0;
+          if (isGreen === gradIsGreen) {
+            const k = Math.min(0.999, Math.max(0, (x - gradPart.x0) / gradPart.w));
+            c = 1 + Math.floor(k * (COLORS.length - 1));
+          }
+          out.push({ x, y, c });
+        }
+      }
+    }
+    return out;
+  }
+
+  function layout(spawn) {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = off.width = Math.floor(innerWidth * DPR);
+    H = canvas.height = off.height = Math.floor(innerHeight * DPR);
+
+    const st = STYLES[styleIdx];
+    const pal = PALETTES[st.pal];
+    COLORS = [pal.base, ...pal.grad];
+    root.style.setProperty('--ember', pal.accent);
+    root.style.setProperty('--glow', pal.glow);
+
+    const narrow = innerWidth < 700 || innerWidth / innerHeight < 0.9;
+    const parts = compose(st, narrow);
+
+    octx.clearRect(0, 0, W, H);
+    octx.textBaseline = 'alphabetic';
+    parts.forEach((p, i) => {
+      octx.font = font(p.f, p.size);
+      octx.fillStyle = i === 0 ? '#f00' : '#0f0';
+      octx.fillText(p.text, p.x, p.y);
+    });
+
+    const gradIsGreen = st.grad === 'b';
+    const gradPart = gradIsGreen ? parts[1] : parts[0];
+    let gap = Math.max(3 * DPR, Math.round(Math.max(parts[0].size, parts[1].size) / 44));
+    let targets = sample(gap, gradPart, gradIsGreen);
+    while (targets.length > 9000) { gap += 1; targets = sample(gap, gradPart, gradIsGreen); }
+
+    for (let i = targets.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [targets[i], targets[j]] = [targets[j], targets[i]];
+    }
+
+    const t = performance.now() - start;
+    const old = particles;
+    particles = targets.map((tg, i) => {
+      let p = old[i];
+      if (!p) {
+        if (spawn) {
+          const a = Math.random() * Math.PI * 2, v = (10 + Math.random() * 40) * DPR;
+          p = { x: spawn.x, y: spawn.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, delay: t + 300 + Math.random() * 700 };
+        } else {
+          p = { x: Math.random() * W, y: Math.random() * H,
+                vx: (Math.random() - 0.5) * 20 * DPR, vy: (Math.random() - 0.5) * 20 * DPR,
+                delay: 300 + (tg.x / W) * 1400 + Math.random() * 500 };
+        }
+        p.ph = Math.random() * Math.PI * 2;
+      }
+      p.tx = tg.x; p.ty = tg.y; p.c = tg.c;
+      p.s = gap * (tg.c === 0 ? 0.62 : 0.68);
+      return p;
+    });
+
+    buckets = COLORS.map(() => []);
+    particles.forEach(p => buckets[p.c].push(p));
+
+    if (reduced) {
+      particles.forEach(p => { p.x = p.tx; p.y = p.ty; });
+      draw();
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (let b = 0; b < buckets.length; b++) {
+      ctx.fillStyle = COLORS[b];
+      const arr = buckets[b];
+      for (let i = 0; i < arr.length; i++) {
+        const p = arr[i];
+        ctx.fillRect(p.x, p.y, p.s, p.s);
+      }
+    }
+  }
+
+  function tick(now) {
+    const t = now - start;
+    const R = 120 * DPR, R2 = R * R;
+    const mx = mouse.x, my = mouse.y;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (t > p.delay) {
+        const ramp = Math.min(1, (t - p.delay) / 900);
+        const k = 0.012 + 0.05 * ramp;
+        const tx = p.tx + Math.sin(t * 0.0012 + p.ph) * 0.7 * DPR;
+        const ty = p.ty + Math.cos(t * 0.0009 + p.ph) * 0.7 * DPR;
+        p.vx += (tx - p.x) * k;
+        p.vy += (ty - p.y) * k;
+      } else {
+        p.vx += Math.sin(t * 0.001 + p.ph) * 0.05 * DPR;
+        p.vy += Math.cos(t * 0.0013 + p.ph) * 0.05 * DPR;
+      }
+
+      if (mouse.active) {
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const f = (1 - d / R) * 3.2 * DPR;
+          p.vx += (dx / d) * f - (dy / d) * f * 0.35;
+          p.vy += (dy / d) * f + (dx / d) * f * 0.35;
+        }
+      }
+
+      p.vx *= 0.86; p.vy *= 0.86;
+      p.x += p.vx; p.y += p.vy;
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  function explode(cx, cy) {
+    const t = performance.now() - start;
+    particles.forEach(p => {
+      const dx = p.x - cx, dy = p.y - cy;
+      const d = Math.hypot(dx, dy) + 1;
+      const f = (18 + Math.random() * 40) * DPR;
+      p.vx += (dx / d) * f + (Math.random() - 0.5) * 10 * DPR;
+      p.vy += (dy / d) * f + (Math.random() - 0.5) * 10 * DPR;
+      p.delay = t + 300 + Math.random() * 700;
+    });
+  }
+
+  /* ---------- Eingaben ---------- */
+  function setPointer(e) {
+    mouse.x = e.clientX * DPR; mouse.y = e.clientY * DPR; mouse.active = true;
+    root.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
+    root.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
+  }
+  addEventListener('pointermove', setPointer, { passive: true });
+  addEventListener('pointerdown', e => {
+    setPointer(e);
+    styleIdx = (styleIdx + 1) % STYLES.length;
+    if (!reduced) explode(mouse.x, mouse.y);
+    layout({ x: mouse.x, y: mouse.y });
+  });
+  addEventListener('pointerleave', () => { mouse.active = false; });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') mouse.active = false; });
+  document.addEventListener('mouseleave', () => { mouse.active = false; });
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => layout(), 120); });
+
+  if (touch) document.getElementById('hint').textContent = 'Tippen für einen neuen Stil';
+
+  const clock = document.getElementById('clock');
+  const updClock = () => clock.textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  updClock(); setInterval(updClock, 15000);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const go = () => { layout(); if (!reduced) { start = performance.now(); requestAnimationFrame(tick); } };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+})();
+</script>
+</body>
+</html>
