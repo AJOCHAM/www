@@ -316,11 +316,11 @@ const groups=[
  ]}
 ];
 /* ===== Gemeinsamer Speicher (Supabase) – hier eintragen ===== */
-const SUPABASE_URL = '';   // z. B. 'https://abcdefgh.supabase.co'
-const SUPABASE_KEY = '';   // der "anon public" Schlüssel
+const SUPABASE_URL = 'https://iznigkrioygkomigfsnf.supabase.co';   // z. B. 'https://abcdefgh.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_yNK4FeCy6Fi9cja4NYY7iw__L90JlB9';   // der "anon public" Schlüssel
 /* ============================================================ */
 const remote = !!(SUPABASE_URL && SUPABASE_KEY);
-const H = {apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json'};
+const H = {apikey:SUPABASE_KEY, 'Content-Type':'application/json'};
 const API = SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/wunschliste';
 let done = new Set();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
