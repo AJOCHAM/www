@@ -240,11 +240,19 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 <style>
 .tip{margin:28px auto 0;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:flex-start}
 .tip b{display:block;font-size:19px}
+.offline{margin:16px auto 0;background:#fff1d6;color:#3a2a10;border:2px solid #e0a13a;border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.offline[hidden]{display:none}.offline b{display:block;font-size:19px}
+.offline svg{flex:none;width:34px;height:34px}
+.offline button{margin-top:10px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid #b8781c;background:#fff;color:#3a2a10;font:inherit;font-weight:800;cursor:pointer}
 .tip svg{flex:none;width:34px;height:34px}
 </style>
 <div class="wrap"><div class="tip">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d93a32"/><path d="M12 6v8M12 17v1.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
   <div><b>Wichtig: Farbe, Größe oder Buchstabe</b>Bei vielen Sachen steht unten eine gelbe Notiz. Bitte auf der Amazon-Seite genau diese Auswahl anklicken, bevor ihr es in den Einkaufswagen legt – Amazon zeigt manchmal zuerst eine andere Farbe an.<br><br><b>Abgehakt, aber doch nicht gekauft?</b>Dann bitte das Häkchen wieder herausnehmen (noch einmal auf das Kästchen klicken), damit alle sehen, dass der Wunsch noch offen ist. Danke!</div>
+</div></div>
+<div class="wrap"><div class="offline" id="offline" role="alert" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0a13a"/><path d="M12 6v8M12 17v1.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <div><b>Achtung: Die Häkchen sind gerade evtl. nicht aktuell</b><span id="offlineMsg">Der Speicher für die Häkchen schläft gerade oder ist nicht erreichbar. Es kann sein, dass schon Wünsche besorgt wurden, die hier nicht abgehakt sind. Abhaken geht im Moment nicht – bitte später nochmal versuchen oder Andy Bescheid sagen.</span><br><button type="button" id="retry">Nochmal versuchen</button></div>
 </div></div>
 
 <style>
@@ -349,7 +357,7 @@ function paint(){
     const d=done.has(c.dataset.id); c.classList.toggle('done',d);
     const b=c.querySelector('.chk');b.setAttribute('aria-pressed',d);b.querySelector('.lbl').textContent=d?'Schon besorgt':'Hab ich besorgt';
   });
-  document.getElementById('status').textContent=`${total-done.size} von ${total} Wünschen noch offen`;
+  document.getElementById('status').textContent=`${total-done.size} von ${total} Wünschen noch offen`+(typeof online!=='undefined'&&!online?' – Stand evtl. nicht aktuell (siehe Hinweis unten)':'');
 }
 function loadLocal(){try{done=new Set(JSON.parse(localStorage.getItem('wunsch-done')||'[]'))}catch(e){}}
 function saveLocal(){try{localStorage.setItem('wunsch-done',JSON.stringify([...done]))}catch(e){}}
@@ -365,20 +373,28 @@ async function setRemote(id,on){
   if(!r.ok) throw new Error(r.status);
 }
 const sync=document.getElementById('sync');
+const off=document.getElementById('offline'),offMsg=document.getElementById('offlineMsg');
+let online=true;
+function setOnline(ok,when){online=ok;off.hidden=ok;
+  document.querySelectorAll('.chk').forEach(b=>b.disabled=!ok);
+  if(!ok)offMsg.textContent='Der Speicher für die Häkchen schläft gerade oder ist nicht erreichbar. '+(when?`Angezeigt wird der letzte bekannte Stand vom ${when}. `:'')+'Es kann sein, dass schon Wünsche besorgt wurden, die hier nicht abgehakt sind. Abhaken geht im Moment nicht – bitte später nochmal versuchen oder Andy Bescheid sagen.'}
+function cacheSave(){try{localStorage.setItem('wunsch-cache',JSON.stringify({ids:[...done],t:Date.now()}))}catch(e){}}
+function cacheLoad(){try{const c=JSON.parse(localStorage.getItem('wunsch-cache')||'null');if(c){done=new Set(c.ids);return new Date(c.t).toLocaleString('de-DE',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr'}}catch(e){}return ''}
 async function refresh(){
   if(!remote){loadLocal();sync.textContent='Hinweis: Abhaken wird nur in diesem Browser gespeichert (gemeinsamer Speicher ist noch nicht eingerichtet).';paint();return}
-  try{await loadRemote();sync.textContent='Abgehakte Wünsche sehen alle, die diese Seite öffnen.'}
-  catch(e){sync.textContent='Gerade keine Verbindung zum gemeinsamen Speicher – bitte später neu laden.'}
+  try{await loadRemote();cacheSave();sync.textContent='Abgehakte Wünsche sehen alle, die diese Seite öffnen.';setOnline(true)}
+  catch(e){const when=cacheLoad();sync.textContent='';setOnline(false,when)}
   paint();
 }
+document.getElementById('retry').addEventListener('click',refresh);
 document.getElementById('list').addEventListener('click',async e=>{
   const b=e.target.closest('.chk'); if(!b) return;
   const id=b.closest('.card').dataset.id, on=!done.has(id);
   on?done.add(id):done.delete(id); paint();
   if(!remote){saveLocal();return}
   b.disabled=true;
-  try{await setRemote(id,on)}catch(err){on?done.delete(id):done.add(id);paint();sync.textContent='Speichern hat nicht geklappt – bitte nochmal versuchen.'}
-  b.disabled=false;
+  try{await setRemote(id,on);cacheSave()}catch(err){on?done.delete(id):done.add(id);paint();setOnline(false,'');sync.textContent=''}
+  if(online)b.disabled=false;
 });
 {const fl=document.getElementById('flakes');let h='';for(let k=0;k<60;k++){const r=(1.4+Math.random()*2.6).toFixed(1);h+=`<circle class="fl" cx="${(570+Math.random()*240).toFixed(0)}" cy="${(60+Math.random()*14).toFixed(0)}" r="${r}" fill="#fff" style="--dx:${(Math.random()*40-20).toFixed(0)}px;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*13).toFixed(1)}s"/>`}fl.innerHTML=h}
 {/* Schnee über dem Haus: fällt, bleibt auf dem Dach liegen – aber nie höher als MAXH */
