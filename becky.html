@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beckys Wunschliste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, klar, großzügig – für Großeltern gut lesbar
+   IDEA: ein Stapel Wunschzettel/Geschenkanhänger, jeder mit Farbmuster
+   PICTURE: Geschenkestapel in Lavendel, Hellblau, Salbei
+   COLOUR+TYPE: tiefes Lila als Grund, weiße Zettel, Gelb als Akzent; Nunito
+   LAYOUT: Kopf mit Bild, Hinweis, dann Gruppen mit großen Karten */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7ddf6,#1d1530);--card:light-dark(#fff,#241c30);--ink:light-dark(#21182c,#f1ebf8);
+--muted:light-dark(#5d5168,#b9aec6);--deep:light-dark(#4b2a78,#2a1a40);--line:light-dark(#e3d9ef,#3a2e4a);
+--acc:#f2c14e;--btn:light-dark(#4b2a78,#c9b2ec);--btnink:light-dark(#fff,#1b1226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{color:#fff;position:relative;overflow:hidden;background:#9a6226;aspect-ratio:1200/780;display:flex;flex-direction:column}
+.hero .scene{order:2}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:1;width:100%;max-width:none;padding-inline:max(4vw,16px);padding-top:calc(100vw*322/1200);padding-left:calc(100vw*100/1200);padding-bottom:24px}
+.smoke{animation:puff 4s ease-in-out infinite}@keyframes puff{50%{opacity:.4;transform:translateY(-6px)}}
+.hero h1{font-size:clamp(34px,3.4vw,44px);font-weight:900;text-shadow:0 2px 0 #0003}
+.hero p{font-size:17px;line-height:1.4;max-width:41ch;margin:10px 0 0;color:#f6e9e4}
+.star{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.15)}}
+.fl{animation:drop linear infinite}
+@keyframes drop{to{transform:translate(var(--dx),250px)}}
+.glow{animation:flick 4s ease-in-out infinite}@keyframes flick{50%{opacity:.7}}
+@media(max-width:1180px){.hero{aspect-ratio:auto;background:linear-gradient(#121c40,#2d3f78)}.hero .wrap{padding-top:clamp(28px,5vw,48px);padding-left:max(4vw,16px)}.hero{min-height:0}.scene{position:static;height:auto}.hero .wrap{padding-bottom:8px}}
+</style>
+<header class="hero">
+  <svg class="scene" viewBox="0 -60 1200 780" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Eingerichtetes Wohnzimmer mit großem Fenster und Schneefall, Sofa, Lampen, Bücherregal und Weihnachtsbaum mit Geschenken">
+    <defs>
+      <pattern id="stripes" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="36" height="10" fill="#9a6226"/><rect width="18" height="10" fill="#a46a2c"/></pattern>
+      <pattern id="planks" width="160" height="26" patternUnits="userSpaceOnUse"><rect width="160" height="26" fill="#8d5c3c"/><rect y="24" width="160" height="2" fill="#6e4429"/><rect x="100" width="2" height="26" fill="#6e4429"/></pattern>
+      <pattern id="tiles" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 19 H40 M20 0 V10 M0 10 H40 M0 0 V10 M40 10 V20" stroke="#45291a" stroke-width="2" opacity=".55"/></pattern>
+      <linearGradient id="roofsnowfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#dfe7f3"/></linearGradient>
+      <clipPath id="pane"><rect x="578" y="78" width="224" height="234"/></clipPath>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c40"/><stop offset="1" stop-color="#2d3f78"/></linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- Nachthimmel -->
+    <rect y="-60" width="1200" height="780" fill="url(#sky)"/>
+    <path d="M0 684 Q150 670 300 682 T600 680 T900 682 T1200 676 V720 H0 Z" fill="#eef3fa"/>
+    
+    
+    <g transform="translate(36 0)">
+      <rect x="-9" y="640" width="18" height="46" fill="#5a3a24"/>
+      <path d="M0 300 L-34 380 H-16 L-52 470 H-30 L-70 560 H-44 L-88 648 H88 L44 560 H70 L30 470 H52 L16 380 H34 Z" fill="#2f6b4c"/>
+      <path d="M0 300 L-34 380 H-16 L-52 470 H-30 L-70 560 H-44 L-88 648 H0 Z" fill="#000" opacity=".12"/>
+      <path d="M0 300 L-20 348 Q0 340 20 348 Z M-16 380 L-34 380 L-40 394 Q0 384 40 394 L34 380 L16 380 Z M-30 470 L-52 470 L-58 484 Q0 474 58 484 L52 470 L30 470 Z M-44 560 L-70 560 L-77 574 Q0 563 77 574 L70 560 L44 560 Z" fill="#eef3fa"/>
+    </g>
+    <g transform="translate(1164 0)">
+      <rect x="-9" y="640" width="18" height="46" fill="#5a3a24"/>
+      <path d="M0 300 L-34 380 H-16 L-52 470 H-30 L-70 560 H-44 L-88 648 H88 L44 560 H70 L30 470 H52 L16 380 H34 Z" fill="#2f6b4c"/>
+      <path d="M0 300 L-34 380 H-16 L-52 470 H-30 L-70 560 H-44 L-88 648 H0 Z" fill="#000" opacity=".12"/>
+      <path d="M0 300 L-20 348 Q0 340 20 348 Z M-16 380 L-34 380 L-40 394 Q0 384 40 394 L34 380 L16 380 Z M-30 470 L-52 470 L-58 484 Q0 474 58 484 L52 470 L30 470 Z M-44 560 L-70 560 L-77 574 Q0 563 77 574 L70 560 L44 560 Z" fill="#eef3fa"/>
+    </g>
+    <g transform="translate(600 690) scale(0.92) translate(-600 -690)">
+    <!-- Außenwand des Hauses -->
+    <rect x="38" y="206" width="1124" height="480" fill="#e2d2b6"/>
+    <rect x="34" y="676" width="1132" height="14" fill="#8f8a84"/>
+    <g fill="#fff"><circle cx="60" cy="30" r="2"/><circle cx="210" cy="70" r="1.6"/><circle cx="330" cy="22" r="2.2"/><circle cx="470" cy="54" r="1.5"/><circle cx="640" cy="18" r="2"/><circle cx="760" cy="40" r="1.4"/><circle cx="1010" cy="24" r="2"/><circle cx="1130" cy="60" r="1.8"/><circle cx="1180" cy="14" r="1.4"/></g>
+    <circle cx="1120" cy="-8" r="30" fill="#f7f1d6"/><circle cx="1110" cy="-16" r="6" fill="#e6dfbf"/><circle cx="1131" cy="2" r="4.5" fill="#e6dfbf"/><circle cx="1126" cy="-22" r="3" fill="#e6dfbf"/>
+    <g transform="translate(48 212) scale(0.92)">
+    <rect width="1200" height="440" fill="url(#stripes)"/>
+    <rect y="440" width="1200" height="80" fill="url(#planks)"/>
+    <rect y="430" width="1200" height="12" fill="#e2cfae"/>
+    <!-- großes Fenster -->
+    <rect x="560" y="60" width="260" height="270" rx="4" fill="#efe4d2"/>
+    <rect x="578" y="78" width="224" height="234" fill="url(#sky)"/>
+    <g clip-path="url(#pane)">
+      
+      <path d="M578 268 Q620 250 660 262 Q700 274 740 254 Q775 240 802 252 V312 H578 Z" fill="#e9eef7"/>
+      <path d="M600 262 l12 -30 12 30 z M640 268 l10 -24 10 24 z" fill="#1f3a34"/>
+      <g id="flakes"></g>
+    </g>
+    <rect x="686" y="78" width="8" height="234" fill="#efe4d2"/><rect x="578" y="190" width="224" height="8" fill="#efe4d2"/>
+    <rect x="548" y="326" width="284" height="14" rx="3" fill="#d9c3a2"/>
+    <path d="M556 196 q16 10 30 0 q16 10 30 0" stroke="#3a9160" stroke-width="0" fill="none"/>
+    <rect x="520" y="36" width="340" height="10" rx="5" fill="#b8925e"/>
+    <path d="M524 42 H590 Q570 200 596 372 H524 Z" fill="#2f6b4c"/><path d="M856 42 H790 Q810 200 784 372 H856 Z" fill="#2f6b4c"/>
+    <path d="M524 42 H560 Q546 200 562 372 H524 Z" fill="#000" opacity=".14"/><path d="M856 42 H826 Q838 200 822 372 H856 Z" fill="#000" opacity=".14"/>
+    <rect x="574" y="230" width="18" height="10" rx="4" fill="#d9a441"/><rect x="788" y="230" width="18" height="10" rx="4" fill="#d9a441"/>
+    <!-- Bilder über dem Sofa -->
+    <g transform="translate(0 -70)">
+      <rect x="96" y="304" width="62" height="50" rx="3" fill="#b8925e"/><rect x="102" y="310" width="50" height="38" fill="#9fd3e8"/>
+      <path d="M102 348 L118 330 L128 340 L136 332 L152 348 Z" fill="#3a9160"/><circle cx="142" cy="318" r="4" fill="#f2c14e"/>
+      <rect x="182" y="298" width="80" height="64" rx="3" fill="#efe4d2"/><rect x="188" y="304" width="68" height="52" fill="#f3d9a4"/>
+      <path d="M222 342 c-14 -10 -20 -16 -14 -24 c5 -6 12 -2 14 2 c2 -4 9 -8 14 -2 c6 8 0 14 -14 24 z" fill="#e0544b"/>
+      <rect x="286" y="304" width="50" height="50" rx="25" fill="#b8925e"/><circle cx="311" cy="329" r="19" fill="#b79be0"/>
+      <path d="M311 316 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill="#fff"/>
+      <rect x="360" y="312" width="38" height="44" rx="3" fill="#b8925e"/><rect x="365" y="317" width="28" height="34" fill="#a9c5a0"/><path d="M379 322 l8 22 h-16 z" fill="#2f7a4f"/>
+    </g>
+    <!-- Sofa -->
+    <ellipse cx="240" cy="500" rx="210" ry="10" fill="#000" opacity=".2"/>
+    <rect x="70" y="372" width="340" height="80" rx="22" fill="#2f6f73"/>
+    <rect x="58" y="420" width="364" height="54" rx="14" fill="#3a8489"/>
+    <rect x="44" y="396" width="44" height="88" rx="18" fill="#2f6f73"/><rect x="392" y="396" width="44" height="88" rx="18" fill="#2f6f73"/>
+    <rect x="66" y="482" width="10" height="16" fill="#3a2a22"/><rect x="404" y="482" width="10" height="16" fill="#3a2a22"/>
+    <rect x="104" y="388" width="70" height="52" rx="14" fill="#f2c14e" transform="rotate(-8 139 414)"/>
+    <rect x="312" y="388" width="70" height="52" rx="14" fill="#e0544b" transform="rotate(8 347 414)"/>
+    <path d="M230 380 h70 v60 q-35 14 -70 0 z" fill="#efe4d2"/><path d="M230 392 h70 M230 404 h70 M230 416 h70" stroke="#d93a32" stroke-width="4"/>
+    <!-- Beistelltisch mit Lampe -->
+    <circle cx="474" cy="380" r="80" fill="url(#warm)" class="glow"/>
+    <rect x="446" y="430" width="58" height="10" rx="3" fill="#b8925e"/><rect x="452" y="440" width="6" height="58" fill="#8a6a44"/><rect x="492" y="440" width="6" height="58" fill="#8a6a44"/>
+    <rect x="470" y="396" width="8" height="34" fill="#3a2a22"/><path d="M454 372 H494 L500 398 H448 Z" fill="#f3d9a4"/>
+    <rect x="452" y="420" width="16" height="10" rx="2" fill="#e0544b"/>
+    <!-- Regal mit Büchern -->
+    <rect x="1040" y="150" width="140" height="8" fill="#b8925e"/>
+    <rect x="1048" y="112" width="12" height="38" fill="#e0544b"/><rect x="1062" y="118" width="10" height="32" fill="#9fd3e8"/><rect x="1074" y="108" width="14" height="42" fill="#f2c14e"/><rect x="1090" y="120" width="10" height="30" fill="#b79be0"/>
+    <path d="M1130 150 q-4 -24 16 -30 q20 6 16 30 z" fill="#3a9160"/><rect x="1136" y="134" width="20" height="16" rx="3" fill="#efe4d2"/>
+    <rect x="1040" y="230" width="140" height="8" fill="#b8925e" opacity="0"/>
+    <!-- weitere Regale -->
+    <rect x="1040" y="222" width="140" height="8" fill="#b8925e"/>
+    <rect x="1050" y="196" width="10" height="26" fill="#2f7a4f"/><rect x="1062" y="200" width="12" height="22" fill="#efe4d2"/><rect x="1076" y="194" width="9" height="28" fill="#e0544b"/>
+    <rect x="1100" y="204" width="20" height="18" rx="3" fill="#9fd3e8"/><rect x="1108" y="204" width="5" height="18" fill="#fff"/>
+    <rect x="1140" y="206" width="12" height="16" rx="2" fill="#efe4d2"/><path d="M1146 206 q-4 -8 0 -12 q4 4 0 12" fill="#f2c14e"/>
+    <rect x="428" y="300" width="84" height="8" fill="#b8925e"/>
+    <path d="M440 300 q-4 -22 12 -26 q16 4 12 26 z" fill="#3a9160"/><rect x="444" y="288" width="16" height="12" rx="3" fill="#e0544b"/>
+    <circle cx="490" cy="286" r="11" fill="#cfe6f2" opacity=".9"/><rect x="480" y="294" width="20" height="6" rx="2" fill="#8a6a44"/><circle cx="487" cy="283" r="1.5" fill="#fff"/><circle cx="493" cy="288" r="1.2" fill="#fff"/>
+    <!-- weitere Bilder -->
+    <rect x="446" y="218" width="56" height="48" rx="3" fill="#efe4d2"/><rect x="452" y="224" width="44" height="36" fill="#16224a"/>
+    <path d="M452 260 L466 246 L476 254 L496 238 V260 Z" fill="#e9eef7"/><circle cx="486" cy="232" r="4" fill="#f7f1d6"/>
+    <ellipse cx="1012" cy="186" rx="20" ry="26" fill="#b8925e"/><ellipse cx="1012" cy="186" rx="14" ry="20" fill="#f3d9a4"/>
+    <path d="M1012 196 c-9 -6 -12 -10 -8 -15 c3 -3 7 -1 8 1 c1 -2 5 -4 8 -1 c4 5 1 9 -8 15 z" fill="#e0544b"/>
+    <!-- Bilderrahmen -->
+    <rect x="890" y="70" width="90" height="66" rx="3" fill="#b8925e"/><rect x="898" y="78" width="74" height="50" fill="#a9c5a0"/><path d="M898 128 L924 98 L944 116 L954 106 L972 128 Z" fill="#6f9a72"/><circle cx="956" cy="92" r="6" fill="#f2c14e"/>
+    <!-- Teppich -->
+    <ellipse cx="940" cy="496" rx="230" ry="16" fill="#9b3b3b"/><ellipse cx="940" cy="496" rx="206" ry="11" fill="#b65050"/>
+    <g transform="translate(732 175) scale(1.3)">
+      <rect x="149" y="196" width="22" height="34" rx="3" fill="#7a4b2a"/>
+      <path d="M160 52 L80 206 L240 206 Z" fill="#2f7a4f"/>
+      <path d="M160 38 L94 150 L226 150 Z" fill="#3a9160"/>
+      <path d="M160 24 L110 104 L210 104 Z" fill="#47a870"/>
+      <path d="M160 52 L80 206 L160 206 Z" fill="#000" opacity=".12"/>
+      <path d="M96 180 Q160 202 226 172 M108 130 Q160 148 214 124 M122 88 Q160 100 198 84" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="104" cy="190" r="7" fill="#e0544b"/><circle cx="214" cy="186" r="7" fill="#b79be0"/>
+      <circle cx="124" cy="140" r="6" fill="#9fd3e8"/><circle cx="192" cy="136" r="6" fill="#e0544b"/><circle cx="160" cy="118" r="5" fill="#fff"/>
+      <circle cx="140" cy="94" r="5" fill="#b79be0"/><circle cx="178" cy="96" r="5" fill="#9fd3e8"/>
+      <path class="star" d="M160 4 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 z" fill="#f2c14e"/>
+      <rect x="62" y="196" width="66" height="50" rx="6" fill="#b79be0"/>
+      <rect x="62" y="196" width="66" height="11" rx="5" fill="#cdb7ef"/>
+      <rect x="89" y="196" width="12" height="50" fill="#f2c14e"/>
+      <path d="M95 196c-13-15-28-6-18 1 5 4 13 1 18-1zm0 0c13-15 28-6 18 1-5 4-13 1-18-1z" fill="#f2c14e"/>
+      <rect x="196" y="204" width="62" height="42" rx="6" fill="#9fd3e8"/>
+      <rect x="196" y="204" width="62" height="10" rx="5" fill="#bfe3f1"/>
+      <rect x="221" y="204" width="12" height="42" fill="#fff"/>
+      <path d="M227 204c-12-14-26-6-17 1 5 3 12 1 17-1zm0 0c12-14 26-6 17 1-5 3-12 1-17-1z" fill="#fff"/>
+      <rect x="132" y="214" width="56" height="32" rx="6" fill="#a9c5a0"/>
+      <rect x="132" y="214" width="56" height="9" rx="4" fill="#c3d9bb"/>
+      <rect x="154" y="214" width="12" height="32" fill="#f2c14e"/>
+      <rect x="30" y="222" width="34" height="24" rx="5" fill="#e0544b"/><rect x="43" y="222" width="8" height="24" fill="#fff"/>
+    </g>
+    <!-- Stehlampe -->
+    <circle cx="1150" cy="270" r="110" fill="url(#warm)" class="glow"/>
+    <rect x="1146" y="290" width="7" height="206" fill="#3a2a22"/><ellipse cx="1150" cy="500" rx="22" ry="5" fill="#3a2a22"/>
+    <path d="M1118 246 H1182 L1194 294 H1106 Z" fill="#f3d9a4"/><path d="M1106 294 H1194" stroke="#d8b878" stroke-width="4"/>
+  </g>
+    <!-- Dach -->
+    <path d="M150 78 H1050 L1184 212 H16 Z" fill="#5e3b28"/>
+    <path d="M150 78 H1050 L1184 212 H16 Z" fill="url(#tiles)"/>
+    <path d="M150 78 H1050 L1184 212 H16 Z" fill="url(#roofsnowfill)"/>
+    <g id="roofsnow"></g>
+    <path d="M138 72 H1062 L1070 84 H130 Z" fill="#f4f7fb"/>
+    <rect x="10" y="206" width="1180" height="12" rx="6" fill="#e9eff8"/>
+    
+    <path id="drift" fill="#f4f7fb" d=""/>
+    <path d="M10 206 Q200 196 420 206 Q640 196 860 206 Q1060 196 1190 206 V210 H10 Z" fill="#f4f7fb"/>
+    <!-- Schornstein mit Rauch -->
+    <path d="M884 -6 q-18 -14 0 -28 q18 -14 0 -30" stroke="#ffffff55" stroke-width="10" fill="none" stroke-linecap="round" class="smoke"/>
+    <rect x="852" y="10" width="76" height="72" fill="#a8432f"/>
+    <path d="M852 26 h76 M852 44 h76 M852 62 h76 M874 10 v16 M906 26 v18 M874 44 v18 M906 62 v20" stroke="#7d2f20" stroke-width="3"/>
+    <rect x="842" y="0" width="96" height="16" rx="3" fill="#7d2f20"/><path d="M842 0 q48 -10 96 0 v4 h-96 z" fill="#f4f7fb"/>
+    <!-- Weihnachtsmann -->
+    <g transform="translate(786 -4)">
+      <ellipse cx="30" cy="80" rx="30" ry="5" fill="#000" opacity=".2"/>
+      <path d="M-10 40 q-12 -26 10 -34 q24 -4 26 26 l-6 30 h-26 z" fill="#7d4a2a"/><path d="M-6 14 q10 -6 18 2" stroke="#5a3218" stroke-width="3" fill="none"/>
+      <rect x="10" y="66" width="12" height="14" rx="3" fill="#222"/><rect x="34" y="66" width="12" height="14" rx="3" fill="#222"/>
+      <path d="M6 36 q22 -12 44 0 l4 34 h-52 z" fill="#d9322b"/>
+      <rect x="4" y="52" width="50" height="7" fill="#222"/><rect x="25" y="51" width="9" height="9" rx="1" fill="#f2c14e"/>
+      <rect x="4" y="66" width="50" height="6" rx="3" fill="#fff"/>
+      <path d="M50 38 l14 14 -4 4 -14 -10 z" fill="#d9322b"/><circle cx="62" cy="55" r="5" fill="#fff"/>
+      <circle cx="29" cy="24" r="12" fill="#f5c9a8"/>
+      <path d="M16 26 q13 26 26 0 q-4 6 -13 6 q-9 0 -13 -6 z" fill="#fff"/><path d="M22 28 q7 4 14 0" stroke="#fff" stroke-width="4" fill="none"/>
+      <circle cx="25" cy="22" r="1.6" fill="#222"/><circle cx="33" cy="22" r="1.6" fill="#222"/><circle cx="29" cy="26" r="2.2" fill="#e88"/>
+      <path d="M15 16 q14 -22 30 -2 l-4 2 q-6 2 -10 -2 l-12 12 z" fill="#d9322b"/><path d="M45 14 q8 6 6 16" stroke="#d9322b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="51" cy="32" r="5" fill="#fff"/>
+      <rect x="14" y="13" width="31" height="6" rx="3" fill="#fff"/>
+    </g>
+    <!-- Geschenke am Schornstein -->
+    <rect x="944" y="50" width="30" height="26" rx="3" fill="#9fd3e8"/><rect x="956" y="50" width="6" height="26" fill="#fff"/>
+    <rect x="976" y="58" width="24" height="18" rx="3" fill="#f2c14e"/><rect x="985" y="58" width="6" height="18" fill="#e0544b"/>
+    <!-- Schlitten -->
+    <g transform="translate(560 18)">
+      <rect x="14" y="16" width="26" height="22" rx="3" fill="#b79be0"/><rect x="24" y="16" width="6" height="22" fill="#f2c14e"/>
+      <rect x="40" y="8" width="22" height="30" rx="3" fill="#a9c5a0"/><rect x="48" y="8" width="6" height="30" fill="#fff"/>
+      <rect x="62" y="20" width="24" height="18" rx="3" fill="#e0544b"/><rect x="71" y="20" width="6" height="18" fill="#fff"/>
+      <path d="M0 30 H110 Q118 30 116 44 L112 54 H8 Q-4 54 0 30 Z" fill="#c62f28"/>
+      <path d="M4 34 H108" stroke="#f2c14e" stroke-width="3"/>
+      <path d="M-14 62 H118 Q132 62 130 50" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M20 54 v8 M96 54 v8" stroke="#f2c14e" stroke-width="4"/>
+    </g>
+    <!-- Rentiere -->
+    <path d="M560 52 L512 44 M560 56 L420 44" stroke="#5a3218" stroke-width="2"/>
+    <defs><g id="deer">
+      <ellipse cx="0" cy="0" rx="30" ry="14" fill="#9a6a44"/>
+      <path d="M-22 6 v26 M-12 8 v24 M14 8 v24 M24 6 v26" stroke="#7a4f30" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-24 -6 q-10 -14 -18 -24" stroke="#9a6a44" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="-48" cy="-32" rx="13" ry="9" fill="#9a6a44"/><circle cx="-60" cy="-30" r="3.5" fill="#3a2418"/><circle cx="-47" cy="-35" r="1.8" fill="#222"/>
+      <path d="M-44 -40 l-4 -16 m2 8 l-8 -6 M-40 -40 l6 -14 m-3 6 l8 -4" stroke="#d8b878" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-24 -4 q12 6 24 0" stroke="#c62f28" stroke-width="4" fill="none"/><circle cx="-12" cy="0" r="3" fill="#f2c14e"/>
+      <path d="M30 -2 q8 -6 4 -12" stroke="#9a6a44" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g></defs>
+    <use href="#deer" transform="translate(540 44)"/>
+    <use href="#deer" transform="translate(450 44)"/>
+    <g id="skysnow"></g>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Beckys Wunschliste</h1>
+    <p>Hier sind meine Wünsche. Ein Klick auf den Knopf öffnet den Artikel direkt bei Amazon. Wer etwas besorgt hat, hakt es bitte ab – dann sehen es alle.</p>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<style>
+.tip{margin:28px auto 0;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:flex-start}
+.tip b{display:block;font-size:19px}
+.tip svg{flex:none;width:34px;height:34px}
+</style>
+<div class="wrap"><div class="tip">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d93a32"/><path d="M12 6v8M12 17v1.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <div><b>Wichtig: Farbe, Größe oder Buchstabe</b>Bei vielen Sachen steht unten eine gelbe Notiz. Bitte auf der Amazon-Seite genau diese Auswahl anklicken, bevor ihr es in den Einkaufswagen legt – Amazon zeigt manchmal zuerst eine andere Farbe an.<br><br><b>Abgehakt, aber doch nicht gekauft?</b>Dann bitte das Häkchen wieder herausnehmen (noch einmal auf das Kästchen klicken), damit alle sehen, dass der Wunsch noch offen ist. Danke!</div>
+</div></div>
+
+<style>
+main{padding-block:12px 56px}
+.grp{margin-top:40px}
+.grp h2{font-size:30px;font-weight:900;display:flex;gap:12px;align-items:baseline}
+.grp h2 small{font-size:16px;font-weight:700;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.num{font-weight:900;color:var(--muted);font-size:15px}
+.pic{display:block;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.card h3{font-size:21px;font-weight:800;padding-right:24px}
+.desc{color:var(--muted);font-size:16px;margin:0}
+.note{display:flex;gap:12px;align-items:center;background:light-dark(#fff6dc,#3a3020);border-radius:12px;padding:10px 12px;font-weight:800;font-size:17px}
+.sw{display:flex;flex:none}
+.sw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px #0003;margin-left:-8px}
+.sw i:first-child{margin-left:0}
+.tag{flex:none;min-width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:900;padding:0 8px}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:800;font-size:18px;text-decoration:none}
+.go:hover{filter:brightness(1.1)}.go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.price{font-size:24px;font-weight:900;white-space:nowrap}.price small{font-size:14px;font-weight:700;color:var(--muted)}
+.row{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}.row .go{flex:1 1 180px;margin:0}
+.chk{flex:1 1 160px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 16px;text-align:left}
+.chk:hover{border-color:var(--btn)}
+.box{flex:none;width:30px;height:30px;border-radius:7px;border:2.5px solid var(--btn);background:var(--card);display:grid;place-items:center}
+.chk[aria-pressed=true] .box{background:#2f8f5b;border-color:#2f8f5b}
+.chk[aria-pressed=true] .box::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:translateY(-2px) rotate(45deg)}
+.card.done .chk{opacity:1}
+.chk:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card.done>:not(.row):not(.badge){opacity:.55}.card.done .go{display:none}.card.done .pic{pointer-events:none;cursor:default}.card.done .pic img{filter:grayscale(1)}.card.done h3{text-decoration:line-through}
+.badge{display:none;position:absolute;z-index:2;top:28px;left:28px;background:#2f8f5b;color:#fff;font-weight:900;padding:6px 12px;border-radius:999px;font-size:16px}
+.card.done .badge{display:block}
+.status{margin-top:8px;font-weight:800;color:#ffe3a6;font-size:17px}
+.sync{font-size:14px;color:var(--muted);text-align:center;margin-top:24px}
+footer{color:var(--muted);text-align:center;font-size:15px;padding:0 16px 40px}
+@media print{.hero{background:none;color:#000}.hero p{color:#000}.hero svg,.go{display:none}.card{break-inside:avoid}}
+</style>
+<main class="wrap" id="list"></main>
+<p class="sync wrap" id="sync"></p>
+<footer>Vielen Dank an alle! ♥</footer>
+
+<script>
+{
+const C={lavendel:'#b9a3dc',lila:'#9b6fcf',hellblau:'#9fd3e8',cyan:'#8ee3ea',gelb:'#f4d03f',blau:'#3d7fd1',weiss:'#ffffff',salbei:'#a9bfa0',schwarz:'#1b1b1b'};
+const groups=[
+ {t:'Für mein Zimmer',items:[
+  {a:'B0CB1BS6XG',p:'14,99',n:'Schreibtischunterlage',d:'YSAGi, Leder-Optik, 80 × 40 cm',note:'Farbe: Lavendel',sw:['lavendel']},
+  {a:'B0DK1S835T',p:'14,99',n:'Snackbox mit 8 Fächern',d:'Mit Deckel und Griff, spülmaschinenfest'},
+  {a:'B0F8VPS4FC',p:'39,99',n:'Blumenstrauß zum Bauen, mit Licht',d:'CUBIMANA, 21 Blumen',note:'Farbe: Lila',sw:['lila']},
+  {a:'B0FMRP593R',p:'18,59',n:'Volleyball-Kissen aus Plüsch',d:'Rundes Kuschelkissen, 20 cm',note:'Farbe: Gelb-Blau-Weiß',sw:['gelb','blau','weiss']}
+ ]},
+ {t:'Taschen & Anhänger',items:[
+  {a:'B0GS8XSM1Q',p:'21,99',n:'Umhängetasche mit Buchstabe',d:'YOOLIFE, kleine Schultertasche',note:'Hellblau, Buchstabe R',sw:['hellblau'],tag:'R'},
+  {a:'B0D4522MS7',p:'7,99',n:'Schlüsselanhänger Buchstabe mit Schmetterling',d:'CHUQING',note:'Buchstabe B, Lila – 2 Stück',sw:['lila'],tag:'B ×2'},
+  {a:'B0CW3KY1RT',p:'39,90',n:'Reisetasche / Sporttasche',d:'travelite Kick Off, Größe L, 60 cm, 73 Liter',note:'Farbe: Salbei',sw:['salbei']}
+ ]},
+ {t:'Sport & Volleyball',items:[
+  {a:'B07NSGJ6D3',p:'24,00',n:'Volleyball-Knieschoner',d:'Erima, schwarz',note:'Größe: S',tag:'S'},
+  {a:'B0B4DSQ9SY',p:'10,19',n:'Armstulpen mit UV-Schutz',d:'Kühlend, für Sport',note:'Schwarz (mit oder ohne Weiß)',sw:['schwarz','weiss']}
+ ]},
+ {t:'Handy & Kopfhörer',items:[
+  {a:'B0DL35TF7S',p:'6,99',n:'Handyhülle für Google Pixel 9a',d:'HAFFAN',note:'Farbe: Helles Cyan',sw:['cyan']},
+  {a:'B0FSXQ1PWR',p:'10,99',n:'Handyhülle für Google Pixel 9a, magnetisch',d:'ZCDAYE, durchscheinend',note:'Farbe: Hellblau',sw:['hellblau']},
+  {a:'B0BHSH91X4',p:'8,69',n:'Hülle für Kopfhörer Pixel Buds Pro 2',d:'kwmobile, Silikon',note:'Farbe: Weiß',sw:['weiss']}
+ ]},
+ {t:'Bücher',items:[
+  {a:'2889513831',p:'69,50',n:'Haikyu!! Sammelbox 3',d:'Manga, Band 21–30 im Schuber',note:'Band 21–30',tag:'21–30'},
+  {a:'3959915977',p:'17,00',n:'Die 12 Häuser der Magie – Schicksalswächter',d:'von Andreas Suchanek, Taschenbuch',note:'Band 1',tag:'1'}
+ ]}
+];
+/* ===== Gemeinsamer Speicher (Supabase) – hier eintragen ===== */
+const SUPABASE_URL = '';   // z. B. 'https://abcdefgh.supabase.co'
+const SUPABASE_KEY = '';   // der "anon public" Schlüssel
+/* ============================================================ */
+const remote = !!(SUPABASE_URL && SUPABASE_KEY);
+const H = {apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json'};
+const API = SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/wunschliste';
+let done = new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=groups.reduce((s,g)=>s+g.items.length,0);
+let i=0;
+document.getElementById('list').innerHTML=groups.map(g=>`
+ <section class="grp"><h2>${esc(g.t)} <small>${g.items.length} ${g.items.length>1?'Wünsche':'Wunsch'}</small></h2>
+ <div class="list">${g.items.map(it=>{i++;return `
+  <article class="card" data-id="${it.a}">
+   <span class="badge">✓ Schon besorgt</span>
+   <a class="pic" href="https://www.amazon.de/dp/${it.a}" target="_blank" rel="noopener"><img src="becky-img/${it.a}.jpg" alt="${esc(it.n)}" loading="lazy" width="250" height="250"></a>
+   <span class="num">Wunsch ${i} von ${total}</span>
+   <h3>${esc(it.n)}</h3>
+   <p class="desc">${esc(it.d)}</p>
+   <div class="price">${it.p?`ca. ${it.p} €`:'Preis siehe Amazon'} <small>${it.p?'Stand 5.12.2026':''}</small></div>
+   ${it.note?`<div class="note">${it.sw?`<span class="sw">${it.sw.map(k=>`<i style="background:${C[k]}"></i>`).join('')}</span>`:''}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:''}<span>${esc(it.note)}</span></div>`:''}
+   <div class="row">
+    <a class="go" href="https://www.amazon.de/dp/${it.a}" target="_blank" rel="noopener">Bei Amazon ansehen →</a>
+    <button class="chk" type="button" aria-pressed="false"><span class="lbl">Hab ich besorgt</span><span class="box" aria-hidden="true"></span></button>
+   </div>
+  </article>`}).join('')}</div></section>`).join('');
+
+const sum=()=>{let t=0;groups.forEach(g=>g.items.forEach(it=>{if(it.p&&!done.has(it.a))t+=parseFloat(it.p.replace(',','.'))}));return t.toFixed(2).replace('.',',')};
+function paint(){
+  document.querySelectorAll('.card').forEach(c=>{
+    const d=done.has(c.dataset.id); c.classList.toggle('done',d);
+    const b=c.querySelector('.chk');b.setAttribute('aria-pressed',d);b.querySelector('.lbl').textContent=d?'Schon besorgt':'Hab ich besorgt';
+  });
+  document.getElementById('status').textContent=`${total-done.size} von ${total} Wünschen noch offen`;
+}
+function loadLocal(){try{done=new Set(JSON.parse(localStorage.getItem('wunsch-done')||'[]'))}catch(e){}}
+function saveLocal(){try{localStorage.setItem('wunsch-done',JSON.stringify([...done]))}catch(e){}}
+async function loadRemote(){
+  const r=await fetch(API+'?select=id',{headers:H,cache:'no-store'});
+  if(!r.ok) throw new Error(r.status);
+  done=new Set((await r.json()).map(x=>String(x.id)));
+}
+async function setRemote(id,on){
+  const r= on
+    ? await fetch(API,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id})})
+    : await fetch(API+'?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H});
+  if(!r.ok) throw new Error(r.status);
+}
+const sync=document.getElementById('sync');
+async function refresh(){
+  if(!remote){loadLocal();sync.textContent='Hinweis: Abhaken wird nur in diesem Browser gespeichert (gemeinsamer Speicher ist noch nicht eingerichtet).';paint();return}
+  try{await loadRemote();sync.textContent='Abgehakte Wünsche sehen alle, die diese Seite öffnen.'}
+  catch(e){sync.textContent='Gerade keine Verbindung zum gemeinsamen Speicher – bitte später neu laden.'}
+  paint();
+}
+document.getElementById('list').addEventListener('click',async e=>{
+  const b=e.target.closest('.chk'); if(!b) return;
+  const id=b.closest('.card').dataset.id, on=!done.has(id);
+  on?done.add(id):done.delete(id); paint();
+  if(!remote){saveLocal();return}
+  b.disabled=true;
+  try{await setRemote(id,on)}catch(err){on?done.delete(id):done.add(id);paint();sync.textContent='Speichern hat nicht geklappt – bitte nochmal versuchen.'}
+  b.disabled=false;
+});
+{const fl=document.getElementById('flakes');let h='';for(let k=0;k<60;k++){const r=(1.4+Math.random()*2.6).toFixed(1);h+=`<circle class="fl" cx="${(570+Math.random()*240).toFixed(0)}" cy="${(60+Math.random()*14).toFixed(0)}" r="${r}" fill="#fff" style="--dx:${(Math.random()*40-20).toFixed(0)}px;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*13).toFixed(1)}s"/>`}fl.innerHTML=h}
+{/* Schnee über dem Haus: fällt, bleibt auf dem Dach liegen – aber nie höher als MAXH */
+const NS='http://www.w3.org/2000/svg',sk=document.getElementById('skysnow'),drift=document.getElementById('drift');
+const X0=16,X1=1184,BW=8,NB=Math.ceil((X1-X0)/BW);
+const base=x=>x<150?226-x:x>1050?76+(x-1050):71;
+const maxh=x=>6;
+const hgt=Array.from({length:NB},()=>4);
+function drawDrift(){let d='',back='';for(let i=0;i<NB;i++){const x=X0+i*BW+BW/2;d+=(i?' L':'M')+x.toFixed(0)+' '+(base(x)-hgt[i]).toFixed(1)}
+ for(let i=NB-1;i>=0;i--){const x=X0+i*BW+BW/2;back+=' L'+x.toFixed(0)+' '+(base(x)+3).toFixed(1)}drift.setAttribute('d',d+back+' Z')}
+const roofTop=x=>x<150?228-x:x>1050?78+(x-1050):78;
+const rs=document.getElementById('roofsnow');let dots=0;const MAXDOTS=520;
+function addDot(x,y,r){if(dots>=MAXDOTS)return;dots++;const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1));e.setAttribute('rx',(r*1.2).toFixed(1));e.setAttribute('ry',(r*.7).toFixed(1));e.setAttribute('fill','#f4f7fb');rs.appendChild(e)}
+const fl=[];
+function spawn(f,first){f.x=-60+Math.random()*1320;f.y=first?-140+Math.random()*340:-140-Math.random()*20;f.vy=22+Math.random()*26;f.ph=Math.random()*6.28;f.amp=6+Math.random()*12;f.face=Math.random()<.55;f.fy=Math.random()}
+for(let k=0;k<130;k++){const c=document.createElementNS(NS,'circle');const f={c,r:1.5+Math.random()*2.5};c.setAttribute('r',f.r.toFixed(1));c.setAttribute('fill','#fff');c.setAttribute('stroke','#8fa0c4');c.setAttribute('stroke-width','1');sk.appendChild(c);spawn(f,true);fl.push(f)}
+function place(f,t){const x=f.x+Math.sin(t/1200+f.ph)*f.amp;f.c.setAttribute('cx',x.toFixed(1));f.c.setAttribute('cy',f.y.toFixed(1));return x}
+drawDrift();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){fl.forEach(f=>place(f,0));for(let i=0;i<NB;i++)hgt[i]=maxh(X0+i*BW)*0.6;drawDrift()}
+else{let last=performance.now(),acc=0;
+ function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;let changed=false;
+  for(const f of fl){f.y+=f.vy*dt;const x=place(f,t);
+   if(f.face&&x>20&&x<1180){const tp=roofTop(x)+5,ly=tp+(203-tp)*f.fy;if(f.y>=ly){spawn(f,false)}continue}
+   if(x>X0&&x<X1){const i=Math.min(NB-1,Math.max(0,Math.floor((x-X0)/BW)));const xc=X0+i*BW+BW/2,top=base(xc)-hgt[i],m=maxh(xc);
+    if(f.y+f.r>=top){ if(hgt[i]<m){hgt[i]=Math.min(m,hgt[i]+f.r*0.35);
+       if(i>0)hgt[i-1]=Math.min(maxh(xc-BW),hgt[i-1]+f.r*0.12); if(i<NB-1)hgt[i+1]=Math.min(maxh(xc+BW),hgt[i+1]+f.r*0.12); changed=true}
+     spawn(f,false)}}
+   else if(f.y+f.r>=684)spawn(f,false)}
+  acc+=dt;if(changed&&acc>.2){acc=0;drawDrift()}
+  requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)}
+}
+refresh();
+if(remote) setInterval(refresh,30000);
+}
+</script>
+</body>
+</html>
